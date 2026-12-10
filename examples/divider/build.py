@@ -3,7 +3,7 @@ import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "scripts"))
 from schematic import Sheet
 
-s = Sheet(160, 90, style="iec", lang="en")
+s = Sheet(160, 90, style="iec")
 s.text(6, 8, "Resistive divider (12 V → ADC)", cls="sec")
 
 s.net_flag(10, 20, "VIN 12V", "r")

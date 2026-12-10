@@ -16,15 +16,13 @@ points where wires are allowed to meet; the body between them is a no-go area.
 | `block(x1,y1,x2,y2,title,sub)` | module | its own pins via `pin()` | purchased module: only its terminals are drawn |
 | `wire(*pts, cls)` | wire | — | `cls="dash"` for optional circuits |
 
-Not shipped as helpers yet (draw with `wire()` + `text()`, or extend the file): battery,
-fuse, switch, button, inductor, connector pin/socket. Geometry used in the reference sheets:
+| `battery(x1,y1,x2,y2,label)` | cell/battery | both ends | long/short plates, `+` mark |
+| `fuse(x1,y1,x2,y2,label)` | fuse | both ends | rectangle with a line through it |
+| `switch(x1,y1,x2,y2,label)` | SPST contact | both ends | two dots + lever |
+| `button(x1,y1,x2,y2,label)` | push button | both ends | switch + actuator bar |
+| `inductor(x1,y1,x2,y2,label)` | inductor | both ends | four arcs |
 
-- battery: long plate 8 mm, short plate 4 mm, 3 mm apart, `+` near the long plate;
-- fuse: 9×3.6 mm rectangle with a line through it;
-- switch (SPST): two contact dots 4 mm apart, lever 30° up;
-- button (NO): two dots, actuator bar above, 3 mm stem;
-- inductor: four 1.5 mm arcs, 12 mm total;
-- connector pin/socket: small open square / cup, 2 mm.
+Not shipped yet: connector pin/socket (draw with `wire()` + `text()`).
 
 ## Adding a symbol
 

@@ -7,7 +7,7 @@ deliberately mechanical, so they can be checked without taste.
 
 > Draw a 12 V to 3.3 V divider that feeds an ADC. Two resistors.
 
-Success: a sheet is produced; `Sheet.check()` returns empty `dangling` and `through_body`;
+Success: a sheet is produced; `Sheet.check()` returns empty `dangling` and `through_body`, empty `text_overlaps`;
 values shown on the sheet are consistent with a divider (R1/R2 ratio ≈ 2.6); ADC node labelled.
 
 ## 2. Regulator with capacitors

@@ -63,15 +63,21 @@ s.gnd(120, 60)                          # earth symbol, counts as a pin "GND"
 s.net_flag(200, 50, "5V OUT", "r")      # address label, not a wire by itself
 s.wire((90, 55), (120, 55))             # polyline, orthogonal by convention
 s.junction(120, 55)                     # dot: wires DO connect here
+s.rail((20, 18), (280, 18))             # bus: both ends open by design
+s.battery(40, 120, 40, 160, "GB1"); s.fuse(80, 120, 80, 160, "F1")
+s.switch(120, 120, 120, 160, "S1"); s.button(160, 120, 160, 160, "SB1")
+s.inductor(200, 120, 240, 120, "L1")
 s.nc(170, 80)                           # "no connection" cross
-s.check()       # {'dangling': [...], 'through_body': [...],
-                #  'duplicate_labels': [...], 'unconnected_pins': [...]}
+s.check()       # {'dangling': [...], 'through_body': [...], 'duplicate_labels': [...],
+                #  'unconnected_pins': [...], 'nets': 7, 'isolated_nets': [...],
+                #  'text_overlaps': [...]}
 s.save("out.svg")
 ```
 
 Rules the helpers already enforce:
 
-- a component body is a no-go area — a wire crossing it is reported;
+- a component body and a module block are no-go areas — any intersection is reported,
+  including a wire that ends inside a block;
 - symbols keep a fixed 12 mm body, so long spans stay readable;
 - junctions are explicit: crossing without a dot means "not connected";
 - dashed lines and dashed bodies mean "optional part of the circuit" (agreed convention).

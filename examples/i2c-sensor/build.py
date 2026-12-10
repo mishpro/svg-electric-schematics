@@ -3,7 +3,7 @@ import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "scripts"))
 from schematic import Sheet
 
-s = Sheet(220, 130, style="iec", lang="en")
+s = Sheet(220, 130, style="iec")
 s.text(6, 8, "MCU + I²C sensor", cls="sec")
 
 # rails

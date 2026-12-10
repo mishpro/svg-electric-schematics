@@ -52,7 +52,12 @@ Each folder has `build.py`, `out.svg` and `out.png`.
 - `dangling` — a wire end that reaches neither a pin nor another wire;
 - `through_body` — a wire that crosses a component body instead of terminating on its pin;
 - `duplicate_labels` — the same address label used in two places on unrelated nets;
-- `unconnected_pins` — declared pins with no wire (reported, not fatal).
+- `unconnected_pins` — declared pins with no wire (reported, not fatal);
+- `nets`, `isolated_nets` — connected groups of pins; a group with a single pin is suspicious;
+- `text_overlaps` — a label that straddles a component edge or collides with another label.
+
+Tests for the checks themselves: `python3 -m unittest discover -s tests -v` (13 cases, no
+dependencies).
 
 ## What it does not do
 
