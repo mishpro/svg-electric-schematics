@@ -29,6 +29,7 @@ fuse, switch, button, inductor, connector pin/socket. Geometry used in the refer
 ## Adding a symbol
 
 1. Draw it in local coordinates, centred on the span, terminals on the x or y axis.
-2. Append the body rectangle to `self._bodies` so the through-body check covers it.
+2. Append the body rectangle to `self._bodies` so the through-body check covers it
+   (module blocks are covered too: a wire must not cross a block).
 3. Append the terminal pair to `self._links`; otherwise wires to it will look dangling.
 4. Add a row to this table and one example line to `SKILL.md`.

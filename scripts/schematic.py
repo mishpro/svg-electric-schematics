@@ -231,8 +231,6 @@ class Sheet:
 
         through = []
         for (bx1, by1, bx2, by2, name) in self._bodies:
-            if name == "block":
-                continue
             for w in self._wires:
                 for a, b in zip(w, w[1:]):
                     ax, ay = a
