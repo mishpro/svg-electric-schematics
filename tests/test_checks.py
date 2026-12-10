@@ -128,5 +128,44 @@ class FlagTests(unittest.TestCase):
         self.assertEqual(s.check()["flag_on_wire"], [])
 
 
+class LayoutTests(unittest.TestCase):
+    def test_symbol_body_inside_block_is_reported(self):
+        s = Sheet(100, 60)
+        s.block(30, 20, 80, 50, "U1")
+        s.cap(40, 20, 40, 40)               # body sits inside the block
+        self.assertTrue(s.check()["body_overlap"])
+
+    def test_free_label_inside_block_is_reported(self):
+        s = Sheet(100, 60)
+        s.block(20, 20, 80, 50, "U1")
+        s.text(40, 35, "32", cls="net")
+        self.assertTrue(s.check()["text_in_block"])
+
+    def test_pin_name_inside_block_is_fine(self):
+        s = Sheet(100, 60)
+        s.block(20, 20, 80, 50, "U1")
+        s.text(24, 40, "IN", cls="pin")
+        self.assertEqual(s.check()["text_in_block"], [])
+
+    def test_text_outside_margins_is_reported(self):
+        s = Sheet(100, 60)
+        s.text(2, 55, "edge", cls="tiny")
+        self.assertTrue(s.check()["text_out_of_sheet"])
+
+
+class TextOnWireTests(unittest.TestCase):
+    def test_note_over_wire_is_reported(self):
+        s = Sheet(100, 60)
+        s.wire((10, 30), (90, 30))
+        s.text(20, 32, "note", cls="tiny")
+        self.assertTrue(s.check()["text_on_wire"])
+
+    def test_note_in_empty_band_is_fine(self):
+        s = Sheet(100, 60)
+        s.wire((10, 30), (90, 30))
+        s.text(20, 45, "note", cls="tiny")
+        self.assertEqual(s.check()["text_on_wire"], [])
+
+
 if __name__ == "__main__":
     unittest.main()
