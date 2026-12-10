@@ -39,7 +39,7 @@
 <path class="wire" d="M128.0,30.0 L128.0,31.0"/>
 <path class="wire" d="M128.0,43.0 L128.0,44.0"/>
 <rect class="body" x="126.2" y="31.0" width="3.6" height="12"/>
-<text class="val" x="125.2" y="42.0" text-anchor="middle" transform="rotate(-90 125.2,42.0)">R1 1к</text>
+<text class="val" x="123.7" y="39.75" text-anchor="middle" transform="rotate(-90 123.7,39.75)">R1 1к</text>
 <g transform="translate(128,52) rotate(90)"><path class="wire" d="M-6,0H-3M3,0H6"/><path class="body" d="M-3,-3L-3,3L3,0Z"/><path class="body" d="M3,-3V3"/></g>
 <text class="val" x="136" y="53">D1 LED</text>
 <g transform="translate(128,60) rotate(0)"><path class="wire" d="M0,0V3"/><path class="body" d="M-5,3H5M-3,5.5H3M-1,8H1"/></g>

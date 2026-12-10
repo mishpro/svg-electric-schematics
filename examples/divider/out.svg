@@ -23,11 +23,11 @@
 <path class="wire" d="M60.0,20.0 L60.0,26.0"/>
 <path class="wire" d="M60.0,38.0 L60.0,44.0"/>
 <rect class="body" x="58.2" y="26.0" width="3.6" height="12"/>
-<text class="val" x="57.2" y="37.0" text-anchor="middle" transform="rotate(-90 57.2,37.0)">R1 10к</text>
+<text class="val" x="55.7" y="35.3" text-anchor="middle" transform="rotate(-90 55.7,35.3)">R1 10к</text>
 <path class="wire" d="M60.0,50.0 L60.0,56.0"/>
 <path class="wire" d="M60.0,68.0 L60.0,74.0"/>
 <rect class="body" x="58.2" y="56.0" width="3.6" height="12"/>
-<text class="val" x="57.2" y="67.0" text-anchor="middle" transform="rotate(-90 57.2,67.0)">R2 10к</text>
+<text class="val" x="55.7" y="65.3" text-anchor="middle" transform="rotate(-90 55.7,65.3)">R2 10к</text>
 <g transform="translate(60,74) rotate(0)"><path class="wire" d="M0,0V3"/><path class="body" d="M-5,3H5M-3,5.5H3M-1,8H1"/></g>
 <path class="wire" d="M60.0,50.0 L96.0,50.0"/>
 <path class="thin" d="M96.0,50.0 L102.0,50.0"/>

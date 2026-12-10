@@ -7,8 +7,8 @@ s = Sheet(220, 130, style="iec", lang="en")
 s.text(6, 8, "MCU + I²C sensor", cls="sec")
 
 # rails
-s.wire((14, 18), (206, 18)); s.text(14, 16, "3V3", cls="net")
-s.wire((14, 118), (206, 118)); s.gnd(110, 118)
+s.rail((14, 18), (206, 18)); s.text(14, 16, "3V3", cls="net")
+s.rail((14, 118), (206, 118)); s.gnd(110, 118)
 
 # MCU
 s.block(24, 34, 84, 96, "U1 MCU", ["I²C master"])

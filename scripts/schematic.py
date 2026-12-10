@@ -47,6 +47,7 @@ class Sheet:
         self._links: list[tuple[tuple[float, float], tuple[float, float]]] = []
         self._dots: list[tuple[float, float]] = []
         self._labels: list[tuple[str, float, float]] = []
+        self._flag_ends: set[tuple[float, float]] = set()
 
     # ---------------------------------------------------------------- primitives
     def wire(self, *pts, cls: str = "wire"):
@@ -57,6 +58,13 @@ class Sheet:
 
     def pin(self, name: str, x: float, y: float):
         self._pins.append((name, float(x), float(y)))
+
+    def rail(self, *pts, cls: str = "wire"):
+        """Bus/rail: both ends are open by design (not dangling)."""
+        self.wire(*pts, cls=cls)
+        for p in (pts[0], pts[-1]):
+            self._flag_ends.add((round(float(p[0]), 2), round(float(p[1]), 2)))
+        return pts
 
     def junction(self, x: float, y: float):
         self._dots.append((float(x), float(y)))
@@ -112,7 +120,8 @@ class Sheet:
         self._links.append(((float(x1), float(y1)), (float(x2), float(y2))))
         if label:
             if x1 == x2:
-                self.text(x1 - 2.8, (y1 + y2) / 2 + 5, label, cls="val", anchor="middle", rot=-90)
+                self.text(x1 - 4.3, (y1 + y2) / 2 + min(6.0, 0.55 * len(label)),
+                          label, cls="val", anchor="middle", rot=-90)
             else:
                 self.text((x1 + x2) / 2, y1 - 3, label, cls="val", anchor="middle")
         return (x1, y1), (x2, y2)
@@ -187,6 +196,8 @@ class Sheet:
         """Address label: stub + text. Does not imply a connection by itself."""
         d = {"r": (6, 0), "l": (-6, 0), "u": (0, -6), "d": (0, 6)}[direction]
         self.wire((x, y), (x + d[0], y + d[1]), cls="thin")
+        self._flag_ends.add((round(x + d[0], 2), round(y + d[1], 2)))
+        self._flag_ends.add((round(x, 2), round(y, 2)))
         dx, dy = d[0], d[1]
         if direction == "r":
             self.text(x + 7, y + 1, name, cls="net")
@@ -200,22 +211,25 @@ class Sheet:
 
     # ---------------------------------------------------------------- checks
     def _segments(self):
+        """Segments with their owner: wire index, or -1 for a component internal link."""
         seg = []
-        for w in self._wires:
+        for i, w in enumerate(self._wires):
             for a, b in zip(w, w[1:]):
-                seg.append(((round(a[0], 2), round(a[1], 2)), (round(b[0], 2), round(b[1], 2))))
+                seg.append((((round(a[0], 2), round(a[1], 2)), (round(b[0], 2), round(b[1], 2))), i))
         for a, b in self._links:
-            seg.append(((round(a[0], 2), round(a[1], 2)), (round(b[0], 2), round(b[1], 2))))
+            seg.append((((round(a[0], 2), round(a[1], 2)), (round(b[0], 2), round(b[1], 2))), -1))
         return seg
 
     def check(self) -> dict:
         seg = self._segments()
         pin_pts = {(round(x, 2), round(y, 2)) for _, x, y in self._pins}
 
-        def touches(q):
-            if q in pin_pts:
+        def touches(q, own):
+            if q in pin_pts or q in self._flag_ends:
                 return True
-            for (x1, y1), (x2, y2) in seg:
+            for ((x1, y1), (x2, y2)), owner in seg:
+                if owner == own:
+                    continue
                 if x1 == x2 == q[0] and min(y1, y2) <= q[1] <= max(y1, y2):
                     return True
                 if y1 == y2 == q[1] and min(x1, x2) <= q[0] <= max(x1, x2):
@@ -223,10 +237,10 @@ class Sheet:
             return False
 
         dangling = []
-        for w in self._wires:
+        for i, w in enumerate(self._wires):
             for p in (w[0], w[-1]):
                 q = (round(p[0], 2), round(p[1], 2))
-                if not touches(q):
+                if not touches(q, i):
                     dangling.append(q)
 
         through = []
@@ -251,6 +265,8 @@ class Sheet:
         for w in self._wires:
             for p in w:
                 used.add((round(p[0], 2), round(p[1], 2)))
+        # note: only explicit pin() calls and ground symbols are tracked here;
+        # component terminals are not registered as pins.
         free_pins = [n for n, x, y in self._pins
                      if (round(x, 2), round(y, 2)) not in used and n != "GND"]
 
