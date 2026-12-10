@@ -77,8 +77,12 @@ class Sheet:
     def text(self, x: float, y: float, s: str, cls: str = "pin", anchor: str = "start", rot: float | None = None):
         size = {"pin": 1.9, "val": 1.9, "net": 2.2, "mod": 2.6, "tiny": 1.8, "sec": 3.0}.get(cls, 2.0)
         w = 0.55 * size * len(s)
-        x0 = x - (w if anchor == "end" else w / 2 if anchor == "middle" else 0)
-        self._texts.append((x0, y - size, w, s))
+        if rot is not None and abs(rot) % 180 > 45:
+            # rotated text: the string runs along y, its height is along x
+            self._texts.append((x - size / 2, y - w / 2, size, s))
+        else:
+            x0 = x - (w if anchor == "end" else w / 2 if anchor == "middle" else 0)
+            self._texts.append((x0, y - size, w, s))
         a = ' text-anchor="%s"' % anchor if anchor != "start" else ""
         r = ' transform="rotate(%s %s,%s)"' % (rot, x, y) if rot is not None else ""
         self._out.append('<text class="%s" x="%s" y="%s"%s%s>%s</text>' % (cls, x, y, a, r, s))
@@ -160,7 +164,7 @@ class Sheet:
         self._links.append(((float(x1), float(y1)), (float(x2), float(y2))))
         if label:
             if x1 == x2:
-                self.text(x1 + 3.4, (y1 + y2) / 2 + 4, label, cls="val", anchor="middle", rot=-90)
+                self.text(x1 + 4.9, (y1 + y2) / 2 + 4, label, cls="val", anchor="middle", rot=-90)
             else:
                 self.text((x1 + x2) / 2, y1 - 5, label, cls="val", anchor="middle")
         return (x1, y1), (x2, y2)
@@ -287,6 +291,7 @@ class Sheet:
         self._pins.append(("GND", x, y))
 
     def nc(self, x: float, y: float):
+        self._pins.append(("NC", float(x), float(y)))
         self._out.append('<g transform="translate(%s,%s)"><path class="body" d="M-1.3,-1.3L1.3,1.3M1.3,-1.3L-1.3,1.3"/></g>'
                          % (x, y))
 
