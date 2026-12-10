@@ -100,5 +100,33 @@ class TextTests(unittest.TestCase):
         self.assertEqual(s.check()["text_overlaps"], [])
 
 
+class JunctionTests(unittest.TestCase):
+    def test_junction_off_wire_is_reported(self):
+        s = Sheet(100, 60)
+        s.wire((10, 10), (40, 10))
+        s.junction(25, 30)
+        self.assertTrue(s.check()["junction_off_wire"])
+
+    def test_junction_on_wire_is_fine(self):
+        s = Sheet(100, 60)
+        s.wire((10, 10), (40, 10))
+        s.junction(25, 10)
+        self.assertEqual(s.check()["junction_off_wire"], [])
+
+
+class FlagTests(unittest.TestCase):
+    def test_flag_stub_over_wire_is_reported(self):
+        s = Sheet(100, 60)
+        s.wire((10, 20), (40, 20))
+        s.net_flag(40, 20, "X", "l")        # stub runs back along the wire
+        self.assertTrue(s.check()["flag_on_wire"])
+
+    def test_flag_away_from_wire_is_fine(self):
+        s = Sheet(100, 60)
+        s.wire((10, 20), (40, 20))
+        s.net_flag(40, 20, "X", "r")
+        self.assertEqual(s.check()["flag_on_wire"], [])
+
+
 if __name__ == "__main__":
     unittest.main()
