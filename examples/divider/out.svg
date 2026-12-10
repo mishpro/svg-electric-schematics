@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="160mm" height="90mm" viewBox="0 0 160 90">
+<defs><style>
+.wire{stroke:#000;stroke-width:0.35;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.body{stroke:#000;stroke-width:0.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bodyd{stroke:#000;stroke-width:0.5;fill:none;stroke-dasharray:1.6 1.1}
+.thin{stroke:#000;stroke-width:0.25;fill:none}
+.frame{stroke:#000;stroke-width:0.7;fill:none}
+.block{stroke:#000;stroke-width:0.6;fill:none}
+.dash{stroke:#000;stroke-width:0.35;fill:none;stroke-dasharray:1.4 1.0}
+.t{font-family:"DejaVu Sans",Liberation Sans,sans-serif;fill:#000}
+.pin{font-size:1.9px;font-family:"DejaVu Sans",Liberation Sans,sans-serif;fill:#000}
+.val{font-size:1.9px;font-family:"DejaVu Sans",Liberation Sans,sans-serif;fill:#000}
+.net{font-size:2.2px;font-weight:bold;font-family:"DejaVu Sans",Liberation Sans,sans-serif;fill:#000}
+.mod{font-size:2.6px;font-weight:bold;font-family:"DejaVu Sans",Liberation Sans,sans-serif;fill:#000}
+.tiny{font-size:1.8px;font-family:"DejaVu Sans",Liberation Sans,sans-serif;fill:#000}
+.sec{font-size:3.0px;font-weight:bold;font-family:"DejaVu Sans",Liberation Sans,sans-serif;fill:#000}
+</style></defs>
+<text class="sec" x="6" y="8">Resistive divider (12 V → ADC)</text>
+<path class="thin" d="M10.0,20.0 L16.0,20.0"/>
+<text class="net" x="17" y="21">VIN 12V</text>
+<path class="wire" d="M16.0,20.0 L60.0,20.0"/>
+<path class="wire" d="M60.0,20.0 L60.0,26.0"/>
+<path class="wire" d="M60.0,38.0 L60.0,44.0"/>
+<rect class="body" x="58.2" y="26.0" width="3.6" height="12"/>
+<text class="val" x="57.2" y="37.0" text-anchor="middle" transform="rotate(-90 57.2,37.0)">R1 10к</text>
+<path class="wire" d="M60.0,50.0 L60.0,56.0"/>
+<path class="wire" d="M60.0,68.0 L60.0,74.0"/>
+<rect class="body" x="58.2" y="56.0" width="3.6" height="12"/>
+<text class="val" x="57.2" y="67.0" text-anchor="middle" transform="rotate(-90 57.2,67.0)">R2 10к</text>
+<g transform="translate(60,74) rotate(0)"><path class="wire" d="M0,0V3"/><path class="body" d="M-5,3H5M-3,5.5H3M-1,8H1"/></g>
+<path class="wire" d="M60.0,50.0 L96.0,50.0"/>
+<path class="thin" d="M96.0,50.0 L102.0,50.0"/>
+<text class="net" x="103" y="51">ADC</text>
+<circle cx="60.0" cy="50.0" r="0.8" fill="#000"/>
+</svg>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="220mm" height="130mm" viewBox="0 0 220 130">
+<defs><style>
+.wire{stroke:#000;stroke-width:0.35;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.body{stroke:#000;stroke-width:0.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bodyd{stroke:#000;stroke-width:0.5;fill:none;stroke-dasharray:1.6 1.1}
+.thin{stroke:#000;stroke-width:0.25;fill:none}
+.frame{stroke:#000;stroke-width:0.7;fill:none}
+.block{stroke:#000;stroke-width:0.6;fill:none}
+.dash{stroke:#000;stroke-width:0.35;fill:none;stroke-dasharray:1.4 1.0}
+.t{font-family:"DejaVu Sans",Liberation Sans,sans-serif;fill:#000}
+.pin{font-size:1.9px;font-family:"DejaVu Sans",Liberation Sans,sans-serif;fill:#000}
+.val{font-size:1.9px;font-family:"DejaVu Sans",Liberation Sans,sans-serif;fill:#000}
+.net{font-size:2.2px;font-weight:bold;font-family:"DejaVu Sans",Liberation Sans,sans-serif;fill:#000}
+.mod{font-size:2.6px;font-weight:bold;font-family:"DejaVu Sans",Liberation Sans,sans-serif;fill:#000}
+.tiny{font-size:1.8px;font-family:"DejaVu Sans",Liberation Sans,sans-serif;fill:#000}
+.sec{font-size:3.0px;font-weight:bold;font-family:"DejaVu Sans",Liberation Sans,sans-serif;fill:#000}
+</style></defs>
+<text class="sec" x="6" y="8">MCU + I²C sensor</text>
+<path class="wire" d="M14.0,18.0 L206.0,18.0"/>
+<text class="net" x="14" y="16">3V3</text>
+<path class="wire" d="M14.0,118.0 L206.0,118.0"/>
+<g transform="translate(110,118) rotate(0)"><path class="wire" d="M0,0V3"/><path class="body" d="M-5,3H5M-3,5.5H3M-1,8H1"/></g>
+<rect class="block" x="24" y="34" width="60" height="62"/>
+<text class="mod" x="26.6" y="39.6">U1 MCU</text>
+<text class="tiny" x="26.6" y="43.6">I²C master</text>
+<path class="wire" d="M34.0,34.0 L34.0,18.0"/>
+<path class="wire" d="M46.0,96.0 L46.0,118.0"/>
+<text class="pin" x="80" y="61" text-anchor="end">SDA</text>
+<text class="pin" x="80" y="73" text-anchor="end">SCL</text>
+<rect class="block" x="140" y="34" width="56" height="62"/>
+<text class="mod" x="142.6" y="39.6">U2 sensor</text>
+<text class="tiny" x="142.6" y="43.6">I²C, 0x48</text>
+<path class="wire" d="M150.0,34.0 L150.0,18.0"/>
+<path class="wire" d="M160.0,96.0 L160.0,118.0"/>
+<path class="wire" d="M84.0,60.0 L140.0,60.0"/>
+<path class="wire" d="M84.0,72.0 L140.0,72.0"/>
+<path class="wire" d="M100.0,18.0 L100.0,33.0"/>
+<path class="wire" d="M100.0,45.0 L100.0,60.0"/>
+<rect class="body" x="98.2" y="33.0" width="3.6" height="12"/>
+<text class="val" x="97.2" y="44.0" text-anchor="middle" transform="rotate(-90 97.2,44.0)">R1 4.7к</text>
+<path class="wire" d="M108.0,18.0 L108.0,39.0"/>
+<path class="wire" d="M108.0,51.0 L108.0,72.0"/>
+<rect class="body" x="106.2" y="39.0" width="3.6" height="12"/>
+<text class="val" x="105.2" y="50.0" text-anchor="middle" transform="rotate(-90 105.2,50.0)">R2 4.7к</text>
+<path class="wire" d="M19.0,18.0 L19.0,22.8"/>
+<path class="wire" d="M19.0,25.2 L19.0,30.0"/>
+<path class="body" d="M15.6,22.8H22.4M15.6,25.2H22.4"/>
+<text class="val" x="22.4" y="28.0" text-anchor="middle" transform="rotate(-90 22.4,28.0)">C1 100н</text>
+<g transform="translate(19,30) rotate(0)"><path class="wire" d="M0,0V3"/><path class="body" d="M-5,3H5M-3,5.5H3M-1,8H1"/></g>
+<circle cx="100.0" cy="60.0" r="0.8" fill="#000"/>
+<circle cx="108.0" cy="72.0" r="0.8" fill="#000"/>
+<circle cx="19.0" cy="18.0" r="0.8" fill="#000"/>
+</svg>
