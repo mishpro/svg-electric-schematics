@@ -45,6 +45,18 @@ s.save("out.svg")
 
 Each folder has `build.py`, `out.svg` and `out.png`.
 
+## Rails and labels
+
+| Helper | Meaning |
+|---|---|
+| `wire((x1,y1),(x2,y2))` | a conductor between two points; both ends must reach a pin, another wire or a flag |
+| `rail((x1,y1),(x2,y2))` | a bus (GND, 3V3, 5V). **Both ends are open by design** and never reported as dangling |
+| `net_flag(x,y,name,dir)` | an address label: a 6 mm stub plus text. The stub must **not** lie on a wire — otherwise the wire looks like it ends at the text. Put the flag where the wire stops, pointing away from it |
+| `junction(x,y)` | a filled dot meaning "these conductors connect". It must sit on a wire; a dot in empty space is reported |
+
+A net is continued across the sheet by repeating the same `net_flag` name. Label both ends and
+write the destination at the source (`STAT1 → GPIO25`, `← STAT1`).
+
 ## What it checks
 
 `Sheet.check()` returns four lists:

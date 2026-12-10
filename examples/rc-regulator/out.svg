@@ -23,7 +23,7 @@
 <path class="wire" d="M28.0,30.0 L28.0,44.8"/>
 <path class="wire" d="M28.0,47.2 L28.0,62.0"/>
 <path class="body" d="M24.6,44.8H31.4M24.6,47.2H31.4"/>
-<text class="val" x="31.4" y="50.0" text-anchor="middle" transform="rotate(-90 31.4,50.0)">C1 10мк</text>
+<text class="val" x="32.9" y="50.0" text-anchor="middle" transform="rotate(-90 32.9,50.0)">C1 10мк</text>
 <g transform="translate(28,62) rotate(0)"><path class="wire" d="M0,0V3"/><path class="body" d="M-5,3H5M-3,5.5H3M-1,8H1"/></g>
 <rect class="block" x="40" y="20" width="56" height="36"/>
 <text class="mod" x="42.6" y="25.6">U1 7805</text>
@@ -34,7 +34,7 @@
 <path class="wire" d="M112.0,30.0 L112.0,44.8"/>
 <path class="wire" d="M112.0,47.2 L112.0,62.0"/>
 <path class="body" d="M108.6,44.8H115.4M108.6,47.2H115.4"/>
-<text class="val" x="115.4" y="50.0" text-anchor="middle" transform="rotate(-90 115.4,50.0)">C2 10мк</text>
+<text class="val" x="116.9" y="50.0" text-anchor="middle" transform="rotate(-90 116.9,50.0)">C2 10мк</text>
 <g transform="translate(112,62) rotate(0)"><path class="wire" d="M0,0V3"/><path class="body" d="M-5,3H5M-3,5.5H3M-1,8H1"/></g>
 <path class="wire" d="M128.0,30.0 L128.0,31.0"/>
 <path class="wire" d="M128.0,43.0 L128.0,44.0"/>
